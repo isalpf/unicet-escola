@@ -5,6 +5,8 @@ const disciplinaRoutes = require('./src/routes/disciplinaRoutes');
 const matriculaRoutes = require('./src/routes/matriculaRoutes');
 const professorRoutes = require('./src/routes/professorRoutes');
 const notasRoutes = require('./src/routes/notasRoutes');
+const turmaRoutes = require('./src/routes/turmaRoutes');
+const frequenciaRoutes = require('./src/routes/frequenciaRoutes');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./src/docs/swagger-output.json');
 
@@ -14,6 +16,14 @@ const PORT = 3000;
 // Middleware global para interpretar JSON nas requisições
 app.use(express.json());
 
+// Rota raiz para conferência básica
+app.get('/', (req, res) => {
+    res.send('API Escola online e em funcionamento.')
+})
+
+// Disponibiliza a rota de documentação visual
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
 // Registra as rotas de aplicação
 app.use('/estudantes', estudanteRoutes);
 app.use('/cursos', cursoRoutes);
@@ -21,14 +31,8 @@ app.use('/disciplinas', disciplinaRoutes);
 app.use('/matriculas', matriculaRoutes);
 app.use('/professores', professorRoutes);
 app.use('/notas', notasRoutes);
-
-// Disponibiliza a rota de documentação visual
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-
-// Rota raiz para conferência básica
-app.get('/', (req, res) => {
-    res.send('API Escola online e em funcionamento.')
-})
+app.use('/turmas', turmaRoutes);
+app.use('/frequencias', frequenciaRoutes);
 
 // Abertura do servidor
 app.listen(PORT, () => {

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const ProfessorController = require('../controllers/ProfessorController');
 
-// Rotas explícitas com a base /curso
+// Rotas explícitas com a base /professor
 router.get('/', ProfessorController.listarTodos);
 router.get('/:id', ProfessorController.listarPorId);
 router.post('/', ProfessorController.salvar);

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const MatriculaController = require('../controllers/MatriculaController');
 
-// Rotas explícitas com a base /curso
+// Rotas explícitas com a base /matricula
 router.get('/', MatriculaController.listarTodos);
 router.get('/:id', MatriculaController.listarPorId);
 router.post('/', MatriculaController.salvar);
