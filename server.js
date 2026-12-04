@@ -7,6 +7,7 @@ const professorRoutes = require('./src/routes/professorRoutes');
 const notasRoutes = require('./src/routes/notasRoutes');
 const turmaRoutes = require('./src/routes/turmaRoutes');
 const frequenciaRoutes = require('./src/routes/frequenciaRoutes');
+const ocorrenciaRoutes = require('./src/routes/ocorrenciaRoutes');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./src/docs/swagger-output.json');
 
@@ -33,6 +34,7 @@ app.use('/professores', professorRoutes);
 app.use('/notas', notasRoutes);
 app.use('/turmas', turmaRoutes);
 app.use('/frequencias', frequenciaRoutes);
+app.use('/ocorrencias', ocorrenciaRoutes);
 
 // Abertura do servidor
 app.listen(PORT, () => {

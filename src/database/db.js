@@ -101,6 +101,18 @@ db.serialize(() => {
     )
   `);
 
+  // 9. Tabela de Ocorrrências (registra eventos ou observações sobre o aluno)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS ocorrencias (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      estudante_id INTEGER NOT NULL,
+      dataOcorrencia TEXT NOT NULL,
+      tipo TEXT NOT NULL,
+      descricao TEXT NOT NULL,
+      FOREIGN KEY (estudante_id) REFERENCES estudantes(id)
+    )
+  `);
+
 });
 
 module.exports = db;
